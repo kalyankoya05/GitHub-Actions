@@ -1,0 +1,30 @@
+name: Build-wf
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v4
+
+      - name: Maven Install
+        run: mvn install
+  testing:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v4
+
+      - name: Maven Test
+        run: mvn test
+
+      - name: Maven Checkstyle
+        run: mvn checkstyle:checkstyle
